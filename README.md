@@ -5,12 +5,12 @@ description: What the squish Claude Code plugin does, how to install it from the
 tags: [plugin, claude-code, compact, handoff]
 generated:
   by: claude-code/opus-5.5
-  at: 2026-11-20T01:53:00Z
+  at: 2026-11-20T02:55:21Z
 ---
 
 # squish
 
-A Claude Code plugin for long chats. Run `/squish` partway through a chat and it:
+A Claude Code plugin for long chats. Run `/squish` partway through a chat (in the desktop app, type `/squish:squish`) and it:
 
 1. updates the docs the project already has (README, CLAUDE.md, `docs/`), never creating new ones;
 2. commits this chat's changes locally (never pushes; stages by path, skips secret-looking files);
@@ -40,7 +40,8 @@ Restart Claude so new chats load it. To pick up a new version later:
 ## Use
 
 ```
-/squish [what comes next]
+/squish:squish [what comes next]   # desktop app
+/squish [what comes next]          # CLI
 ```
 
 Then copy block (a) and run it. Squish can't run `/compact` itself, because it's a built-in command.

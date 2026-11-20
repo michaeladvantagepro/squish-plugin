@@ -1,6 +1,6 @@
 {
   "name": "squish",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A /squish command for long chats: updates the project's existing docs, commits locally, writes a handoff file, then tells you to run /compact. A SessionStart hook puts the fresh handoff back into the compacted context.",
   "keywords": ["compact", "handoff", "context"]
 }
