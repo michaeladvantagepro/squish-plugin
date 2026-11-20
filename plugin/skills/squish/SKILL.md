@@ -9,11 +9,13 @@ argument-hint: "[next-step note]"
 
 Do these five steps in this order, then stop. `$ARGUMENTS` (may be empty) is the user's note
 on what comes next; use it in the handoff's next steps and in both prompt blocks.
+First get the real current time with a shell command (`date -u +%Y-%m-%dT%H:%M:%SZ`, or
+`(Get-Date).ToUniversalTime().ToString('s')+'Z'` in PowerShell); never invent one.
 
 1. **Docs.** Update only docs the project already has: `README.md`, `CLAUDE.md`, files under
    `docs/`. Never create a doc. Work out what changed from what this chat did plus
    `git status` and `git diff`. Keep each file's existing format. If a file already has
-   OKF/YAML frontmatter with `generated.at`, set it to now (ISO 8601); never add frontmatter
+   OKF/YAML frontmatter with `generated.at`, set it to that time; never add frontmatter
    to a file without it. Respect the project's rules on who edits which file (for example a
    coordinator-only `CHANGELOG.md`): skip those files and say so. No doc needs a change? Say so.
 2. **Commit (local only).** Never push, never `git add -A` / `git add .`. Stage by path only
@@ -24,7 +26,8 @@ on what comes next; use it in the handoff's next steps and in both prompt blocks
    commit? Skip the commit and say so. List untracked files you left out, except
    `.claude/handoffs/squish.md`.
 3. **Handoff.** Overwrite `.claude/handoffs/squish.md` (create the folder if needed). Never
-   commit it, never edit `.gitignore`. Write it for a reader who knows nothing, under about
+   commit it, never edit `.gitignore`. Claude Code may ask the user to approve writing
+   under `.claude/`; if the write is refused, say so and show the handoff in chat. Write it for a reader who knows nothing, under about
    5k tokens (roughly 3,500 words; be terse), with these sections:
    `# Squish handoff — <project> — <ISO date-time>`, then `## Goal`, `## Done`,
    `## Decisions and why`, `## State of files` (branch, last commit, uncommitted or
