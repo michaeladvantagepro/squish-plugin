@@ -1,0 +1,13 @@
+{
+  "name": "squish-dev",
+  "owner": {
+    "name": "Mike"
+  },
+  "plugins": [
+    {
+      "name": "squish",
+      "source": "./plugin",
+      "description": "Squishes a long chat: docs, local commit, handoff file, then a /compact prompt."
+    }
+  ]
+}
