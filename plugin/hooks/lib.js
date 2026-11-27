@@ -77,6 +77,27 @@ function git(dir, args) {
     .trim();
 }
 
+// Keep .claude/handoffs/ out of git on this computer: add it to the repo's local ignore list
+// (info/exclude, which also works in a worktree). Never touches .gitignore or tracked files.
+// Does nothing outside a git repo; any error is skipped quietly.
+function ensureIgnored(dir) {
+  try {
+    const line = '.claude/handoffs/';
+    const file = path.resolve(dir, git(dir, ['rev-parse', '--git-path', 'info/exclude']));
+    let text = '';
+    try {
+      text = fs.readFileSync(file, 'utf8');
+    } catch (e) {
+      // no file yet
+    }
+    if (text.split(/\r?\n/).some((l) => l.trim() === line || l.trim() === '/' + line)) return;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.appendFileSync(file, (text && !text.endsWith('\n') ? '\n' : '') + line + '\n');
+  } catch (e) {
+    // not a git repo, or not writable: skip
+  }
+}
+
 // Text block with branch, last 5 commits and short status; '' if not a git repo.
 function gitInfo(dir) {
   try {
@@ -212,6 +233,7 @@ module.exports = {
   handoffDir,
   localTime,
   cleanOld,
+  ensureIgnored,
   gitInfo,
   typedText,
   extractMessages,

@@ -31,6 +31,8 @@ A plain `/compact` is enough. You can add focus text after it.
 
 Both files are matched to the chat by session id, so two chats in one folder do not mix. They come back however old they are. Files older than 30 days are deleted. The old `.claude/handoffs/squish.md` is no longer read.
 
+Whenever squish writes into `.claude/handoffs/` inside a git repo, it adds `.claude/handoffs/` to that repo's local ignore list (`info/exclude`, never `.gitignore`), so `git add -A` can't pick the files up. It never commits them and does not untrack anything already committed.
+
 If the handoff doesn't come back, paste the resume prompt.
 
 ## Install
@@ -65,5 +67,6 @@ Then copy block (a) and run it. Squish can't run `/compact` itself, because it's
 - `plugin/hooks/hooks.json`: wires the two hooks (needs Node)
 - `plugin/hooks/precompact-record.js`: the `PreCompact` hook (writes the record, steers the summary)
 - `plugin/hooks/session-start-compact.js`: the `SessionStart` hook (brings the files back)
+- `plugin/hooks/ensure-ignore.js`: run by the skill to add the local ignore line
 - `plugin/hooks/lib.js`: helpers shared by both hooks, including the filter for your typed messages
 - `test/hooks.test.js`: run `node --test test/hooks.test.js`

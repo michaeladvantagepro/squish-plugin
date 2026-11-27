@@ -176,3 +176,54 @@ test('SessionStart with only a record says so; with nothing it prints nothing', 
   assert.strictEqual(none.stdout, '');
   assert.strictEqual(none.status, 0);
 });
+
+function sh(cwd, ...args) {
+  return cp.execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd, encoding: 'utf8' }).trim();
+}
+
+test('PreCompact adds .claude/handoffs/ to the local ignore list once, in a repo and in a worktree', () => {
+  const repo = fs.realpathSync(tmp());
+  sh(repo, 'init', '-q');
+  fs.writeFileSync(path.join(repo, '.gitignore'), 'node_modules/\n');
+  sh(repo, 'add', '.gitignore');
+  sh(repo, 'commit', '-q', '-m', 'init');
+  const tpath = path.join(repo, 't.jsonl');
+  fs.writeFileSync(tpath, FIXTURE);
+  const input = { session_id: ID, transcript_path: tpath, cwd: repo, trigger: 'auto' };
+  const exclude = path.join(repo, '.git', 'info', 'exclude');
+
+  run('precompact-record.js', input);
+  run('precompact-record.js', input);
+  const lines = fs.readFileSync(exclude, 'utf8').split('\n').filter((l) => l === '.claude/handoffs/');
+  assert.strictEqual(lines.length, 1, 'added once, not twice');
+  assert.ok(!sh(repo, 'status', '--short').includes('.claude'), 'handoffs are ignored by git');
+  assert.strictEqual(fs.readFileSync(path.join(repo, '.gitignore'), 'utf8'), 'node_modules/\n');
+
+  // Existing exclude file without a final newline keeps its content.
+  fs.writeFileSync(exclude, '# mine\nfoo');
+  run('precompact-record.js', input);
+  assert.strictEqual(fs.readFileSync(exclude, 'utf8'), '# mine\nfoo\n.claude/handoffs/\n');
+
+  // Worktree: the line goes to the shared list and the worktree's handoffs are ignored.
+  fs.writeFileSync(exclude, '');
+  const wt = path.join(tmp(), 'wt');
+  sh(repo, 'worktree', 'add', '-q', wt, '-b', 'wt-branch');
+  run('precompact-record.js', { ...input, cwd: wt });
+  assert.strictEqual(fs.readFileSync(exclude, 'utf8'), '.claude/handoffs/\n');
+  assert.ok(fs.existsSync(path.join(wt, '.claude', 'handoffs', `record-${ID}.md`)));
+  assert.ok(!sh(wt, 'status', '--short').includes('.claude'));
+});
+
+test('ensure-ignore.js works for the skill, and does nothing outside a git repo', () => {
+  const repo = fs.realpathSync(tmp());
+  sh(repo, 'init', '-q');
+  let r = cp.spawnSync('node', [path.join(HOOKS, 'ensure-ignore.js'), repo], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0);
+  assert.strictEqual(r.stdout, '');
+  assert.ok(fs.readFileSync(path.join(repo, '.git', 'info', 'exclude'), 'utf8').includes('.claude/handoffs/'));
+
+  const plain = tmp();
+  r = cp.spawnSync('node', [path.join(HOOKS, 'ensure-ignore.js'), plain], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0);
+  assert.deepStrictEqual(fs.readdirSync(plain), []);
+});

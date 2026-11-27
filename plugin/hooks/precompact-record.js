@@ -52,6 +52,7 @@ function main() {
 
   try {
     fs.mkdirSync(hdir, { recursive: true });
+    lib.ensureIgnored(dir);
     lib.cleanOld(hdir);
     const now = new Date();
     let messages = [];

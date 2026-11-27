@@ -34,8 +34,10 @@ First get the real current time with a shell command (`date -u +%Y-%m-%dT%H:%M:%
    body, a blank line, then the `Co-Authored-By:` trailer. Not a git repo, or nothing to
    commit? Skip the commit and say so. List untracked files you left out, except
    anything under `.claude/handoffs/`.
-3. **Handoff.** Overwrite the handoff file named above (create the folder if needed). Never
-   commit it, never edit `.gitignore`. Claude Code may ask the user to approve writing
+3. **Handoff.** First run `node "${CLAUDE_PLUGIN_ROOT}/hooks/ensure-ignore.js" "${CLAUDE_PROJECT_DIR}"`
+   (it adds `.claude/handoffs/` to the repo's local git ignore list; it prints nothing and
+   never fails). Then overwrite the handoff file named above (create the folder if needed).
+   Never commit it, never edit `.gitignore`. Claude Code may ask the user to approve writing
    under `.claude/`; if the write is refused, say so and show the handoff in chat. Write it
    for a reader who knows nothing. **At most 6,000 characters** (about 900 words; be terse).
    After compaction only the first 6,000 characters come back, so put the most critical
