@@ -10,3 +10,5 @@
 - 2026-11-27 #plugin Built squish v0.2.0: handoff tied to the chat (squish-<session id>.md, no age limit), PreCompact hook that saves the user's messages and git state and steers the summary, 6,000-character handoff with new sections, resume line (b627b4b)
 - 2026-11-27 #plugin .claude/handoffs/ is added to the repo's local git ignore list (746c18b)
 - 2026-11-27 #repo Merged squish v0.2.0 into main (27b1610)
+- 2026-11-27 #test Live test of squish 0.2.0 in the desktop app passed all five checks (a)–(e); the record file is correct (no commit)
+- 2026-11-27 #repo Added scripts/publish-private.sh, pinned to michaeladvantagepro/squish-plugin and that account; organization install by default (e06afc3)
