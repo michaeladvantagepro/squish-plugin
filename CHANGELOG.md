@@ -14,3 +14,4 @@
 - 2026-11-27 #repo Added scripts/publish-private.sh, pinned to michaeladvantagepro/squish-plugin and that account; organization install by default (e06afc3)
 - 2026-11-30 #repo Published main (8e699cc) to the private repo michaeladvantagepro/squish-plugin with scripts/publish-private.sh
 - 2026-11-30 #repo Added michaeladvantagepro/squish-plugin to the organization library (Sync from GitHub, sync automatically, installed by default); synced 0.2.0 at 8e699cc with a warning: the skill description has angle brackets (no commit)
+- 2026-11-30 #plugin squish 0.2.1: skill description without angle brackets, for the organization library sync warning (a36673c)
