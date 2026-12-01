@@ -15,3 +15,5 @@
 - 2026-11-30 #repo Published main (8e699cc) to the private repo michaeladvantagepro/squish-plugin with scripts/publish-private.sh
 - 2026-11-30 #repo Added michaeladvantagepro/squish-plugin to the organization library (Sync from GitHub, sync automatically, installed by default); synced 0.2.0 at 8e699cc with a warning: the skill description has angle brackets (no commit)
 - 2026-11-30 #plugin squish 0.2.1: skill description without angle brackets, for the organization library sync warning (a36673c)
+- 2026-11-30 #repo Coordinator plugin updated to 0.4.13: new briefs for both standing chats, .open-questions renamed with its live count (no commit)
+- 2026-11-30 #repo Open-questions sync set up: coordinator-sync branch and worktree at .claude/coordinator-sync/ (ffd0bc4), state copy in COORDINATOR-STATE.md (c5c17e1), worktree ignored on main (8356f44); not pushed, since squish has no origin remote here
