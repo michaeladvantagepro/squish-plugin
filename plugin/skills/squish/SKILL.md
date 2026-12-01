@@ -1,6 +1,6 @@
 ---
 name: squish
-description: Squish a long chat so it can keep going after /compact. Updates the project's existing docs, commits locally, writes this chat's handoff to .claude/handoffs/squish-<session id>.md, then shows a /compact line and a resume prompt. Run only when the user types /squish.
+description: Squish a long chat so it can keep going after /compact. Updates the project's existing docs, commits locally, writes this chat's handoff file in .claude/handoffs/, then shows a /compact line and a resume prompt. Run only when the user types /squish.
 disable-model-invocation: true
 argument-hint: "[next-step note]"
 ---
