@@ -19,3 +19,4 @@
 - 2026-11-30 #repo Open-questions sync set up: coordinator-sync branch and worktree at .claude/coordinator-sync/ (ffd0bc4), state copy in COORDINATOR-STATE.md (c5c17e1), worktree ignored on main (8356f44); not pushed, since squish has no origin remote here
 - 2026-12-08 #repo michaeladvantagepro/squish-plugin made public (whole history as is), done by Coordinator #coordinator-plugin at the user's request, so squish can be shared outside the organization; no LICENSE yet (no commit)
 - 2026-12-08 #repo Publish script and README now call the repo public (d00ab4f)
+- 2026-12-08 #repo Published main a7f7ba5..617bafb to michaeladvantagepro/squish-plugin (README, script and CHANGELOG only; plugin still 0.2.1), run by Coordinator #coordinator-plugin at the user's request (no commit)
