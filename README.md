@@ -5,7 +5,7 @@ description: What the squish Claude Code plugin does, how to install it from the
 tags: [plugin, claude-code, compact, handoff]
 generated:
   by: claude-code/opus-5.5
-  at: "2026-11-27T19:48:16Z"
+  at: "2026-12-08T17:40:17Z"
 ---
 
 # squish
@@ -52,7 +52,7 @@ Restart Claude so new chats load it. To pick up a new version later:
 
 ## Publish
 
-Push only with `scripts/publish-private.sh`. It pins the private repo `michaeladvantagepro/squish-plugin` and that GitHub account, creates the repo on the first run, and pushes `main`. A push to `main` releases squish to the organization library (Sync from GitHub, installed by default). Members need Node for the hooks.
+Push only with `scripts/publish-private.sh`. It pins the public repo `michaeladvantagepro/squish-plugin` and that GitHub account, creates the repo on the first run, and pushes `main`. A push to `main` releases squish to the organization library (Sync from GitHub, installed by default). Members need Node for the hooks.
 
 ## Use
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Publish to the PRIVATE repo: push main to michaeladvantagepro/squish-plugin. With "Sync automatically" on, this push
-# releases the plugin to the whole organization library. Creates the private repo on the first run.
+# Publish to the PUBLIC repo: push main to michaeladvantagepro/squish-plugin. With "Sync automatically" on, this push
+# releases the plugin to the whole organization library. Creates the public repo on the first run.
 # Target is pinned here, not taken from whichever GitHub account is active.
 set -euo pipefail
 REPO="michaeladvantagepro/squish-plugin"
@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Uncommitted changes; stopping."; exit 1; }
 GHT="$(gh auth token --user "$GH_USER")"
 export GHT
-GH_TOKEN="$GHT" gh repo view "$REPO" >/dev/null 2>&1 || GH_TOKEN="$GHT" gh repo create "$REPO" --private
+GH_TOKEN="$GHT" gh repo view "$REPO" >/dev/null 2>&1 || GH_TOKEN="$GHT" gh repo create "$REPO" --public
 git -c credential.helper= -c credential.helper='!f(){ echo username=x-access-token; echo "password=$GHT"; };f' \
   push "$REPO_URL" main:main
 git -c credential.helper= -c credential.helper='!f(){ echo username=x-access-token; echo "password=$GHT"; };f' \
