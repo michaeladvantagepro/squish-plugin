@@ -20,3 +20,4 @@
 - 2026-12-08 #repo michaeladvantagepro/squish-plugin made public (whole history as is), done by Coordinator #coordinator-plugin at the user's request, so squish can be shared outside the organization; no LICENSE yet (no commit)
 - 2026-12-08 #repo Publish script and README now call the repo public (d00ab4f)
 - 2026-12-08 #repo Published main a7f7ba5..617bafb to michaeladvantagepro/squish-plugin (README, script and CHANGELOG only; plugin still 0.2.1), run by Coordinator #coordinator-plugin at the user's request (no commit)
+- 2026-12-11 #repo Added an MIT LICENSE (same text as coordinator's), named in plugin.json and the README (da728d2)
