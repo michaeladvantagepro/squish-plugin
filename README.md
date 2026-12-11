@@ -5,7 +5,7 @@ description: What the squish Claude Code plugin does, how to install it from the
 tags: [plugin, claude-code, compact, handoff]
 generated:
   by: claude-code/opus-5.5
-  at: "2026-12-08T17:40:17Z"
+  at: "2026-12-11T13:11:19Z"
 ---
 
 # squish
@@ -74,3 +74,7 @@ Then copy block (a) and run it. Squish can't run `/compact` itself, because it's
 - `plugin/hooks/ensure-ignore.js`: run by the skill to add the local ignore line
 - `plugin/hooks/lib.js`: helpers shared by both hooks, including the filter for your typed messages
 - `test/hooks.test.js`: run `node --test test/hooks.test.js`
+
+## License
+
+MIT. See `LICENSE`.
